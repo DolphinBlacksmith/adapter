@@ -1,0 +1,25 @@
+classDiagram
+    class CheckoutClient {
+        -processor : IPaymentProcessor
+        +CheckoutClient(paymentProcessor : IPaymentProcessor)
+        +completeOrder(totalTL : double) void
+    }
+
+    class IPaymentProcessor {
+        <<interface>>
+        +pay(amountTL : double)* void
+    }
+
+    class BankPaymentAdapter {
+        -legacyService : LegacyBankService
+        +BankPaymentAdapter(service : LegacyBankService)
+        +pay(amountTL : double) void
+    }
+
+    class LegacyBankService {
+        +sendTransfer(currency : string, amountInSubunit : int) void
+    }
+
+    CheckoutClient --> IPaymentProcessor : kullanir
+    IPaymentProcessor <|.. BankPaymentAdapter : uygular
+    BankPaymentAdapter --> LegacyBankService : uyarlar

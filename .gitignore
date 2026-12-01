@@ -1,0 +1,4 @@
+adapter_demo
+*.o
+*.out
+build/
